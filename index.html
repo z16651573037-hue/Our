@@ -70,22 +70,22 @@
     <div class="label">我 们 在 一 起</div>
     <div class="days" id="days">0</div>
     <div class="unit">天</div>
-    <div class="names">小余 &amp; 小周</div>
+    <div class="names">子旭 &amp; 蔡蔡</div>
   </div>
 
   <div class="card">
     <h2>我 们 的 故 事</h2>
     <div class="timeline-item">
       <div class="dot"></div>
-      <div><div class="date">2021.05.20</div><div class="desc">第一次见面，在图书馆的靠窗位置。</div></div>
+      <div><div class="date">2026.08.18</div><div class="desc">第一次见面。</div></div>
     </div>
     <div class="timeline-item">
       <div class="dot"></div>
-      <div><div class="date">2021.08.14</div><div class="desc">正式在一起。那天下了很大的雨。</div></div>
+      <div><div class="date">2026.09.21</div><div class="desc">我们开始话题慢慢多了起来</div></div>
     </div>
     <div class="timeline-item">
       <div class="dot"></div>
-      <div><div class="date">2022.01.01</div><div class="desc">第一次一起跨年，在江边看了烟花。</div></div>
+      <div><div class="date">2026.10.16</div><div class="desc">第一次一起去海边，在江边看了日出，还困成那个样子，哈哈哈。</div></div>
     </div>
     <div class="timeline-item">
       <div class="dot"></div>
@@ -107,19 +107,19 @@
     <h2>写 给 你</h2>
     <div class="letter">
       <p>你记得吗，第一次见面的时候，</p>
-      <p>你坐在靠窗的位置，阳光刚好落下来。</p>
-      <p>后来所有的日子，好像都是从那个下午开始的。</p>
+      <p>你穿着一身黑色的衣服，脸上洋溢着快乐了微笑。</p>
+      <p>后来所有的日子，你的脸上笑容就没停过，笑的很魔幻。</p>
       <p>谢谢你出现在我的生命里。</p>
     </div>
     <button class="btn" onclick="document.getElementById('secret').style.display='block'">点 一 下</button>
-    <div id="secret">明年这个时候，我们还在一起。</div>
+    <div id="secret">希望你越来越开心，天天快乐</div>
   </div>
 
   <div class="footer">— 我 们 的 纪 念 日 —</div>
 </div>
 
 <script>
-  var START_DATE = '2021-05-20';
+  var START_DATE = '2026-08-18';
   var start = new Date(START_DATE + 'T00:00:00');
   var diff = Math.floor((new Date() - start) / 86400000);
   document.getElementById('days').textContent = diff >= 0 ? diff : 0;
