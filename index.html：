@@ -151,10 +151,10 @@
     <h2>几 个 瞬 间</h2>
     <!-- 把照片文件和 index.html 放在同一个文件夹，然后把 src 改成照片文件名，比如 "photo1.jpg" -->
     <div class="photo">
-      <img src="photo1.jpg" alt="我们的照片" onerror="this.style.display='none'; this.parentNode.innerText='把 photo1.jpg 换成你的照片文件名'">
+      <img src="photo1.jpg"photo1.jop="我们的照片" onerror="this.style.display='none'; this.parentNode.innerText='把 photo1.jpg 换成你的照片文件名'">
     </div>
     <div class="photo">
-      <img src="photo2.jpg" alt="我们的照片" onerror="this.style.display='none'; this.parentNode.innerText='把 photo2.jpg 换成你的照片文件名'">
+      <img src="photo2.jpg" photo2="我们的照片" onerror="this.style.display='none'; this.parentNode.innerText='把 photo2.jpg 换成你的照片文件名'">
     </div>
   </div>
 
