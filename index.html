@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>我们的纪念日</title>
+<style>
+  :root {
+    --bg: #fdf2f4;
+    --card: rgba(255,255,255,0.78);
+    --text: #4a3f3d;
+    --accent: #d97a6a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(180deg, #fdf2f4, #fff7f7);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 24px 18px 60px;
+  }
+  .page { max-width: 480px; margin: 0 auto; }
+  .hero { text-align: center; padding: 28px 0 20px; }
+  .hero .label { font-size: 13px; letter-spacing: 3px; color: var(--accent); margin-bottom: 6px; }
+  .hero .days { font-size: 72px; font-weight: 800; color: var(--accent); line-height: 1; }
+  .hero .unit { font-size: 15px; color: #b08a85; margin-top: 4px; }
+  .hero .names { font-size: 16px; margin-top: 14px; color: #6b5a57; }
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 22px;
+    padding: 22px 20px;
+    margin-top: 18px;
+    box-shadow: 0 6px 24px rgba(217,122,106,0.08);
+  }
+  .card h2 { font-size: 15px; color: var(--accent); letter-spacing: 2px; margin-bottom: 16px; font-weight: 600; }
+  .timeline-item { display: flex; gap: 14px; padding: 10px 0; }
+  .timeline-item + .timeline-item { border-top: 1px dashed rgba(217,122,106,0.2); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-top: 8px; flex-shrink: 0; }
+  .timeline-item .date { font-size: 12px; color: #b08a85; }
+  .timeline-item .desc { font-size: 14px; margin-top: 2px; }
+  .letter { font-size: 15px; line-height: 2; color: #5b4a47; }
+  .letter p { margin-bottom: 6px; }
+  .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fbe3e1, #f3c9c4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b98b86;
+    font-size: 13px;
+    text-align: center;
+    padding: 8px;
+  }
+  .footer { text-align: center; margin-top: 32px; font-size: 12px; color: #c4a6a1; letter-spacing: 1px; }
+  .btn {
+    display: block; width: 100%; margin-top: 18px; padding: 14px;
+    border: none; border-radius: 999px; background: var(--accent);
+    color: #fff; font-size: 15px; letter-spacing: 1px;
+  }
+  #secret { display: none; margin-top: 14px; text-align: center; color: var(--accent); font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="label">我 们 在 一 起</div>
+    <div class="days" id="days">0</div>
+    <div class="unit">天</div>
+    <div class="names">小余 &amp; 小周</div>
+  </div>
+
+  <div class="card">
+    <h2>我 们 的 故 事</h2>
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div><div class="date">2021.05.20</div><div class="desc">第一次见面，在图书馆的靠窗位置。</div></div>
+    </div>
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div><div class="date">2021.08.14</div><div class="desc">正式在一起。那天下了很大的雨。</div></div>
+    </div>
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div><div class="date">2022.01.01</div><div class="desc">第一次一起跨年，在江边看了烟花。</div></div>
+    </div>
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div><div class="date">今天</div><div class="desc">还在继续。</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>几 个 瞬 间</h2>
+    <div class="photo-grid">
+      <div class="photo">照片位置 1</div>
+      <div class="photo">照片位置 2</div>
+      <div class="photo">照片位置 3</div>
+      <div class="photo">照片位置 4</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>写 给 你</h2>
+    <div class="letter">
+      <p>你记得吗，第一次见面的时候，</p>
+      <p>你坐在靠窗的位置，阳光刚好落下来。</p>
+      <p>后来所有的日子，好像都是从那个下午开始的。</p>
+      <p>谢谢你出现在我的生命里。</p>
+    </div>
+    <button class="btn" onclick="document.getElementById('secret').style.display='block'">点 一 下</button>
+    <div id="secret">明年这个时候，我们还在一起。</div>
+  </div>
+
+  <div class="footer">— 我 们 的 纪 念 日 —</div>
+</div>
+
+<script>
+  var START_DATE = '2021-05-20';
+  var start = new Date(START_DATE + 'T00:00:00');
+  var diff = Math.floor((new Date() - start) / 86400000);
+  document.getElementById('days').textContent = diff >= 0 ? diff : 0;
+</script>
+</body>
+</html>
